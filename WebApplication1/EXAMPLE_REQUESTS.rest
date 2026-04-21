@@ -1,0 +1,310 @@
+### Blog API - Example Requests (REST Client Format)
+
+@baseUrl = https://localhost:7000
+@contentType = application/json
+@token = 
+
+### ============================================
+### AUTHENTICATION ENDPOINTS
+### ============================================
+
+### Register New User
+POST {{baseUrl}}/api/auth/register
+Content-Type: {{contentType}}
+
+{
+  "username": "john_doe",
+  "email": "john@example.com",
+  "password": "SecurePass123"
+}
+
+### Register Another User
+POST {{baseUrl}}/api/auth/register
+Content-Type: {{contentType}}
+
+{
+  "username": "jane_smith",
+  "email": "jane@example.com",
+  "password": "AnotherPass456"
+}
+
+### Login User
+POST {{baseUrl}}/api/auth/login
+Content-Type: {{contentType}}
+
+{
+  "username": "john_doe",
+  "password": "SecurePass123"
+}
+
+### ============================================
+### USER ENDPOINTS
+### ============================================
+
+### Get Current User Profile
+GET {{baseUrl}}/api/user/profile
+Authorization: Bearer {{token}}
+
+### ============================================
+### POSTS ENDPOINTS
+### ============================================
+
+### Get All Posts (No Filter)
+GET {{baseUrl}}/api/posts
+
+### Get All Posts - Page 1, Page Size 5
+GET {{baseUrl}}/api/posts?page=1&pageSize=5
+
+### Get All Posts - With Search
+GET {{baseUrl}}/api/posts?search=tutorial
+
+### Get All Posts - With Search and Sort
+GET {{baseUrl}}/api/posts?search=first&sortBy=latest
+
+### Get All Posts - Sorted by Oldest First
+GET {{baseUrl}}/api/posts?sortBy=oldest
+
+### Get All Posts - Pagination Example
+GET {{baseUrl}}/api/posts?page=2&pageSize=10
+
+### Get Specific Post
+GET {{baseUrl}}/api/posts/1
+
+### Create New Post
+POST {{baseUrl}}/api/posts
+Authorization: Bearer {{token}}
+Content-Type: {{contentType}}
+
+{
+  "title": "My First Blog Post",
+  "content": "This is the content of my first blog post. It's amazing and well-written!"
+}
+
+### Create Another Post
+POST {{baseUrl}}/api/posts
+Authorization: Bearer {{token}}
+Content-Type: {{contentType}}
+
+{
+  "title": "Learning ASP.NET Core",
+  "content": "ASP.NET Core is a powerful framework for building web applications. In this post, we'll explore the basics and advanced features."
+}
+
+### Create Post - Tutorial
+POST {{baseUrl}}/api/posts
+Authorization: Bearer {{token}}
+Content-Type: {{contentType}}
+
+{
+  "title": "Tutorial: Building a Blog API",
+  "content": "Learn how to build a professional blog API with authentication, clean architecture, and best practices."
+}
+
+### Update Existing Post
+PUT {{baseUrl}}/api/posts/1
+Authorization: Bearer {{token}}
+Content-Type: {{contentType}}
+
+{
+  "title": "Updated Title for My First Blog Post",
+  "content": "This is the updated content. I made some improvements!"
+}
+
+### Update Post - Partial Update
+PUT {{baseUrl}}/api/posts/1
+Authorization: Bearer {{token}}
+Content-Type: {{contentType}}
+
+{
+  "title": "My Awesome First Blog Post"
+}
+
+### Delete Post
+DELETE {{baseUrl}}/api/posts/1
+Authorization: Bearer {{token}}
+
+### ============================================
+### COMMENTS ENDPOINTS
+### ============================================
+
+### Get All Comments for Post 1
+GET {{baseUrl}}/api/posts/1/comments
+
+### Get Comments for Post 2
+GET {{baseUrl}}/api/posts/2/comments
+
+### Add Comment to Post
+POST {{baseUrl}}/api/posts/1/comments
+Authorization: Bearer {{token}}
+Content-Type: {{contentType}}
+
+{
+  "content": "Great post! This really helped me understand the topic."
+}
+
+### Add Another Comment
+POST {{baseUrl}}/api/posts/1/comments
+Authorization: Bearer {{token}}
+Content-Type: {{contentType}}
+
+{
+  "content": "Thanks for sharing this valuable information!"
+}
+
+### Add Comment to Different Post
+POST {{baseUrl}}/api/posts/2/comments
+Authorization: Bearer {{token}}
+Content-Type: {{contentType}}
+
+{
+  "content": "This is exactly what I was looking for!"
+}
+
+### Delete Comment
+DELETE {{baseUrl}}/api/posts/1/comments/1
+Authorization: Bearer {{token}}
+
+### ============================================
+### ERROR TESTING
+### ============================================
+
+### Try to Create Post Without Authentication
+POST {{baseUrl}}/api/posts
+Content-Type: {{contentType}}
+
+{
+  "title": "This will fail",
+  "content": "No token provided"
+}
+
+### Try to Get Non-Existent Post
+GET {{baseUrl}}/api/posts/99999
+
+### Try to Update Post Without Permission
+PUT {{baseUrl}}/api/posts/2
+Authorization: Bearer {{token}}
+Content-Type: {{contentType}}
+
+{
+  "title": "Trying to modify someone else's post"
+}
+
+### Try to Delete Comment Without Permission
+DELETE {{baseUrl}}/api/posts/1/comments/2
+Authorization: Bearer {{token}}
+
+### Try Invalid Login
+POST {{baseUrl}}/api/auth/login
+Content-Type: {{contentType}}
+
+{
+  "username": "invalid_user",
+  "password": "wrong_password"
+}
+
+### Try to Register Duplicate Username
+POST {{baseUrl}}/api/auth/register
+Content-Type: {{contentType}}
+
+{
+  "username": "john_doe",
+  "email": "another@example.com",
+  "password": "Password123"
+}
+
+### Try to Create Post Without Title
+POST {{baseUrl}}/api/posts
+Authorization: Bearer {{token}}
+Content-Type: {{contentType}}
+
+{
+  "content": "Missing title"
+}
+
+### ============================================
+### WORKFLOW EXAMPLES
+### ============================================
+
+### --- Complete Blog Workflow ---
+
+### 1. Register User (John)
+# Execute: Register New User
+
+### 2. Login User (John)
+# Execute: Login User
+# Save the token from response
+
+### 3. Create First Post (John)
+# Execute: Create New Post
+
+### 4. Create Second Post (John)
+# Execute: Create Another Post
+
+### 5. Get All Posts
+# Execute: Get All Posts (No Filter)
+
+### 6. Search Posts
+# Execute: Get All Posts - With Search
+
+### 7. Get Single Post
+# Execute: Get Specific Post
+
+### 8. Add Comment to First Post
+# Execute: Add Comment to Post
+
+### 9. Get Comments for Post
+# Execute: Get All Comments for Post 1
+
+### 10. View User Profile
+# Execute: Get Current User Profile
+
+### 11. Update Own Post
+# Execute: Update Existing Post
+
+### 12. Delete Own Comment
+# Execute: Delete Comment
+
+### 13. Register Another User (Jane)
+# Execute: Register Another User
+
+### 14. Login as Jane
+# Execute: Login User (change username to jane_smith, password to AnotherPass456)
+
+### 15. Add Comment as Jane
+# Execute: Add Comment to Post (update token with Jane's token)
+
+### ============================================
+### PERFORMANCE TESTING
+### ============================================
+
+### Get Posts with Large Page Size
+GET {{baseUrl}}/api/posts?page=1&pageSize=100
+
+### Get Posts - Multiple Pages
+GET {{baseUrl}}/api/posts?page=1&pageSize=5
+GET {{baseUrl}}/api/posts?page=2&pageSize=5
+GET {{baseUrl}}/api/posts?page=3&pageSize=5
+
+### Search with Multiple Results
+GET {{baseUrl}}/api/posts?search=post&pageSize=20
+
+### Sort Latest Posts
+GET {{baseUrl}}/api/posts?sortBy=latest&pageSize=10
+
+### Sort Oldest Posts
+GET {{baseUrl}}/api/posts?sortBy=oldest&pageSize=10
+
+### ============================================
+### NOTES FOR TESTING
+### ============================================
+
+# 1. Replace {{baseUrl}} with your actual API URL
+# 2. Replace {{token}} with actual JWT token from login response
+# 3. Update usernames, emails, and passwords as needed
+# 4. Timestamps are in UTC format
+# 5. All POST/PUT requests require Content-Type header
+# 6. Protected endpoints (with [Authorize]) need Authorization header
+# 7. CommentCount and PostCount are calculated in DTOs
+# 8. Pagination defaults: page=1, pageSize=10
+# 9. Maximum pageSize is 100
+# 10. Search is case-insensitive

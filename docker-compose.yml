@@ -1,0 +1,50 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: blog_postgres
+    environment:
+      POSTGRES_USER: bloguser
+      POSTGRES_PASSWORD: blogpassword123
+      POSTGRES_DB: BlogDb
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - blog-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bloguser"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: blog_api
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__DefaultConnection: "Server=postgres;Port=5432;Database=BlogDb;User Id=bloguser;Password=blogpassword123;Ssl Mode=Disable;"
+      JwtSettings__Secret: "your-super-secret-key-must-be-at-least-32-characters-long-for-security"
+      JwtSettings__Issuer: "BlogApi"
+      JwtSettings__Audience: "BlogApiUsers"
+      JwtSettings__ExpirationMinutes: "60"
+    ports:
+      - "5190:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - blog-network
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+
+networks:
+  blog-network:
+    driver: bridge
